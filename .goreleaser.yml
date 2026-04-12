@@ -1,0 +1,32 @@
+version: 2
+
+release:
+  github:
+    owner: foresturquhart
+    name: edge-tts
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - goos:
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    main: ./cmd/edge-tts
+    binary: edge-tts
+
+archives:
+  - formats: [ 'tar.gz' ]
+    wrap_in_directory: true
+    name_template: '{{ .ProjectName }}-{{ .Version }}-{{ .Os }}-{{ .Arch }}{{ if .Arm }}v{{ .Arm }}{{ end }}'
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  algorithm: sha256
+  name_template: '{{ .ProjectName }}-{{ .Version }}-checksums.txt'
